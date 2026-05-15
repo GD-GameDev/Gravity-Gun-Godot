@@ -66,6 +66,7 @@ shape = SubResource("ConcavePolygonShape3D_8cf4d")
 
 [node name="Player" parent="." instance=ExtResource("2_mem01")]
 transform = Transform3D(-1, 0, 2.6226832e-07, 0, 1, 0, -2.6226832e-07, 0, -1, 0.0009771287, 1.0229418, 0.2460506)
+axis_lock_angular_y = true
 mass = 10.0
 
 [node name="RigidBody3D" type="RigidBody3D" parent="."]
