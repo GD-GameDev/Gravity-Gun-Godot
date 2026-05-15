@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://dkrd3u0nv602q"]
+
+[ext_resource type="Script" uid="uid://drsvovmbql7p8" path="res://Scripts/ForceField.gd" id="1_0y3tj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3fci2"]
+albedo_color = Color(0, 0, 0, 1)
+metallic = 1.0
+emission_energy_multiplier = 0.0
+rim_enabled = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_j2260"]
+flip_faces = true
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_womje"]
+radius = 30.184
+
+[node name="Force Field" type="Node3D" node_paths=PackedStringArray("field_area")]
+script = ExtResource("1_0y3tj")
+field_radius = 30.0
+field_area = NodePath("FieldRange")
+field_strength = 10.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_3fci2")
+mesh = SubResource("SphereMesh_j2260")
+
+[node name="FieldRange" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FieldRange"]
+shape = SubResource("SphereShape3D_womje")

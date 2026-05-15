@@ -1,0 +1,147 @@
+[gd_scene load_steps=19 format=3 uid="uid://bj8wy2lracofo"]
+
+[ext_resource type="Texture2D" uid="uid://cbs6ogbpu0i13" path="res://Assets/textures/kenney_prototype-textures/PNG/Dark/texture_03.png" id="1_xwa4g"]
+[ext_resource type="PackedScene" uid="uid://bqnor2bwlrptg" path="res://Scenes/GameObjects/player.tscn" id="2_mem01"]
+[ext_resource type="Script" uid="uid://dcd8lu7u13uce" path="res://Scripts/pickableObject.gd" id="3_mem01"]
+[ext_resource type="Texture2D" uid="uid://br4i2fkebiyeg" path="res://Assets/textures/kenney_prototype-textures/PNG/Orange/texture_04.png" id="4_8cf4d"]
+[ext_resource type="Texture2D" uid="uid://0ri6qw2l7mbw" path="res://Assets/textures/kenney_prototype-textures/PNG/Orange/texture_09.png" id="5_vwm2t"]
+[ext_resource type="Texture2D" uid="uid://cn8r7p6gglip2" path="res://Assets/textures/kenney_prototype-textures/PNG/Orange/texture_05.png" id="6_a7aej"]
+[ext_resource type="PackedScene" uid="uid://dkrd3u0nv602q" path="res://Scenes/GameObjects/force_field.tscn" id="7_vwm2t"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xwa4g"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_mem01"]
+sky_material = SubResource("ProceduralSkyMaterial_xwa4g")
+
+[sub_resource type="Environment" id="Environment_enrb6"]
+background_mode = 2
+sky = SubResource("Sky_mem01")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_enrb6"]
+albedo_texture = ExtResource("1_xwa4g")
+uv1_scale = Vector3(0.475, 0.475, 0.475)
+uv1_triplanar = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_h6ywh"]
+size = Vector2(100, 100)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_8cf4d"]
+data = PackedVector3Array(50, 0, 50, -50, 0, 50, 50, 0, -50, -50, 0, 50, -50, 0, -50, 50, 0, -50)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xi7wr"]
+albedo_texture = ExtResource("4_8cf4d")
+
+[sub_resource type="BoxMesh" id="BoxMesh_xwa4g"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_mem01"]
+points = PackedVector3Array(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vtqu7"]
+albedo_texture = ExtResource("5_vwm2t")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ysqnn"]
+albedo_texture = ExtResource("6_a7aej")
+
+[node name="Gravity Gun Test Chamber" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_enrb6")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_enrb6")
+mesh = SubResource("PlaneMesh_h6ywh")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_8cf4d")
+
+[node name="Player" parent="." instance=ExtResource("2_mem01")]
+transform = Transform3D(-1, 0, 2.6226832e-07, 0, 1, 0, -2.6226832e-07, 0, -1, 0.0009771287, 1.0229418, 0.2460506)
+mass = 10.0
+
+[node name="RigidBody3D" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0602694, 1.7159641, 0)
+script = ExtResource("3_mem01")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D"]
+material_override = SubResource("StandardMaterial3D_xi7wr")
+mesh = SubResource("BoxMesh_xwa4g")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D"]
+shape = SubResource("ConvexPolygonShape3D_mem01")
+
+[node name="RigidBody3D2" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0602694, 1.7159641, 15.150732)
+script = ExtResource("3_mem01")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D2"]
+material_override = SubResource("StandardMaterial3D_vtqu7")
+mesh = SubResource("BoxMesh_xwa4g")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D2"]
+shape = SubResource("ConvexPolygonShape3D_mem01")
+
+[node name="RigidBody3D3" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.267044, 1.7159641, -0.54946995)
+script = ExtResource("3_mem01")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D3"]
+material_override = SubResource("StandardMaterial3D_ysqnn")
+mesh = SubResource("BoxMesh_xwa4g")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D3"]
+shape = SubResource("ConvexPolygonShape3D_mem01")
+
+[node name="RigidBody3D4" type="RigidBody3D" parent="."]
+transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, 2.5464437, 1.7159641, 25.252153)
+script = ExtResource("3_mem01")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D4"]
+material_override = SubResource("StandardMaterial3D_xi7wr")
+mesh = SubResource("BoxMesh_xwa4g")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D4"]
+shape = SubResource("ConvexPolygonShape3D_mem01")
+
+[node name="RigidBody3D5" type="RigidBody3D" parent="."]
+transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, -9.864997, 1.7159641, 21.926517)
+script = ExtResource("3_mem01")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D5"]
+material_override = SubResource("StandardMaterial3D_vtqu7")
+mesh = SubResource("BoxMesh_xwa4g")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D5"]
+shape = SubResource("ConvexPolygonShape3D_mem01")
+
+[node name="RigidBody3D6" type="RigidBody3D" parent="."]
+transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, 5.465059, 1.7159641, 12.236744)
+script = ExtResource("3_mem01")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D6"]
+material_override = SubResource("StandardMaterial3D_ysqnn")
+mesh = SubResource("BoxMesh_xwa4g")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D6"]
+shape = SubResource("ConvexPolygonShape3D_mem01")
+
+[node name="Force Field" parent="." instance=ExtResource("7_vwm2t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.188333, 3, -25.974691)
+field_radius = 14.0
+field_strength = 2.0
+
+[node name="Force Field2" parent="." instance=ExtResource("7_vwm2t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2602577, 3, -25.974691)
+field_radius = 14.0
+field_strength = 2.0
+
+[editable path="Player"]
